@@ -6,12 +6,12 @@ Static HTML marketing site. **No build step.** Deploys via GitHub Pages from `ma
 
 ```
 index.html            Home (links styles.css + page-specific inline styles)
-practice.html         Five practices
+practice.html         How we help (three services)
 case-studies.html
 team.html
 ecosystem.html        Exec network — exec roster cards
 faq.html
-contact.html          Consultation booking form
+contact.html          Start a conversation form
 styles.css            Shared base, v2 section components, responsive rules (linked by every page)
 clients/<slug>/       Per-client packets (orphan pages, not linked from main nav)
   └─ skus/            Productized SKU pages

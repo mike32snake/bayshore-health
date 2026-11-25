@@ -5,14 +5,14 @@ Static HTML marketing site. **No build step.** Deploys via GitHub Pages from `ma
 ## Layout
 
 ```
-index.html            Home (everything inline — does NOT link styles.css)
+index.html            Home (links styles.css + page-specific inline styles)
 practice.html         Five practices
 case-studies.html
 team.html
 ecosystem.html        Exec network — exec roster cards
 faq.html
 contact.html          Consultation booking form
-styles.css            Shared base + responsive rules (linked by the 6 above; NOT by index.html)
+styles.css            Shared base, v2 section components, responsive rules (linked by every page)
 clients/<slug>/       Per-client packets (orphan pages, not linked from main nav)
   └─ skus/            Productized SKU pages
      └─ _brand.css    Shared style file for that packet
@@ -25,7 +25,7 @@ logos/, team/, uploads/   Image assets
 
 - **Design tokens** (defined in every page's `:root`): `--ink #0e1d28`, `--terra #d97757`, `--teal #1a3942`, `--sage #3a7a5a`, `--stone`, `--paper`, `--paper-2`, `--rule`.
 - **Fonts**: `Fraunces` (display, italic em for accent), `Geist` (body), `Geist Mono` (labels/meta).
-- **`styles.css` vs inline `<style>`**: shared components (`.nav`, `.cta-block`, `.contact`, `.foot`, `.page-hero`) live in `styles.css`; page-specific layouts live inline. `index.html` is fully inline (no `styles.css` link) — duplicate shared rules apply there.
+- **`styles.css` vs inline `<style>`**: shared components (`.nav`, `.cta-block`, `.foot`, `.page-hero`, and the v2 `.sec`/`.co-card`/`.help-card`/`.stat-grid` blocks) live in `styles.css`; page-specific layouts live inline.
 
 ## Responsive
 

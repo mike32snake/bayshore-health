@@ -123,3 +123,72 @@ img { max-width: 100%; }
   .foot-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
   .foot-bottom .legal { flex-wrap: wrap; gap: 14px; }
 }
+
+/* ============================================================
+   V2 (Adam feedback, Nov 2026): advisory framing components
+   ============================================================ */
+.nav > a { text-decoration: none; }
+.eyebrow { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
+.sec { padding: 96px 56px; border-top: 1px solid var(--rule); }
+.sec.alt { background: var(--paper-2); }
+.sec.white { background: #fff; }
+.sec.dark { background: var(--teal); color: var(--paper); border-top: none; }
+.sec-h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 52px; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 40px; max-width: 900px; }
+.sec-h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
+.sec-lede { font-size: 17px; line-height: 1.65; color: var(--stone); max-width: 720px; margin: -16px 0 40px; }
+.sec.dark .sec-lede { color: #c4d2cf; }
+.fine { font-size: 15px; color: var(--stone); margin: 24px 0 0; }
+
+/* Company cards */
+.co-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.co-card { background: #fff; border: 1px solid var(--rule); padding: 40px 44px; }
+.co-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 10px; }
+.co-card p { font-size: 16px; line-height: 1.6; color: var(--stone); margin: 0; }
+.co-card .area { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin-top: 18px; }
+
+/* How we help */
+.help-list { display: flex; flex-direction: column; gap: 32px; }
+.help-card { background: #fff; border-top: 4px solid var(--terra); padding: 40px 48px; }
+.help-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 12px; }
+.help-card p { font-size: 17px; line-height: 1.65; color: var(--stone); margin: 0; max-width: 820px; }
+.help-card p + p { margin-top: 12px; }
+
+/* Stats */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--rule); }
+.stat-grid .s { padding: 40px 36px; border-left: 1px solid var(--rule); }
+.stat-grid .s:first-child { border-left: none; }
+.stat-grid .n { font-family: 'Fraunces', serif; font-weight: 700; font-size: 64px; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+.stat-grid .l { font-size: 15px; color: var(--stone); margin-top: 10px; line-height: 1.4; }
+
+/* Buyer-side band */
+.buyer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.buyer-grid p { font-size: 17px; line-height: 1.65; color: var(--stone); margin: 0 0 16px; }
+.work-card { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--teal); padding: 36px 40px; }
+.work-card .k { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; }
+.work-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em; margin: 0 0 10px; }
+.work-card p { font-size: 16px; line-height: 1.6; color: var(--stone); margin: 0; }
+
+/* Area tags */
+.area-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.area-tags span { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--rule); background: #fff; color: var(--ink); }
+
+@media (max-width: 1080px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-grid .s:nth-child(3) { border-left: none; }
+  .stat-grid .s:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .buyer-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 720px) {
+  .sec { padding: 56px 20px; }
+  .sec-h2 { font-size: 34px; margin-bottom: 28px; }
+  .sec-lede { font-size: 16px; margin: -8px 0 28px; }
+  .co-grid { grid-template-columns: 1fr; gap: 16px; }
+  .co-card { padding: 28px 24px; }
+  .co-card h3 { font-size: 26px; }
+  .help-card { padding: 28px 24px; }
+  .help-card h3 { font-size: 24px; }
+  .help-card p { font-size: 16px; }
+  .stat-grid .s { padding: 28px 20px; }
+  .stat-grid .n { font-size: 46px; }
+  .work-card { padding: 28px 24px; }
+}

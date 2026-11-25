@@ -11,448 +11,72 @@
   gtag('config', 'G-1MDNG2F68R');
 </script>
 <meta charset="utf-8" />
-<title>Bayshore Health — Healthcare BD & Revenue Advisory</title>
+<title>Bayshore Health | Adam Teitelman, Health Tech Founder, Investor and Advisor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/png" href="uploads/palm-recolored.png" />
 <link rel="apple-touch-icon" href="uploads/palm-recolored.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-  :root {
-    --ink: #0e1d28;
-    --teal: #1a3942;
-    --terra: #d97757;
-    --sage: #3a7a5a;
-    --stone: #5a6b65;
-    --paper: #f4f5f3;
-    --paper-2: #ecede9;
-    --rule: #d8dcd5;
-    interpolate-size: allow-keywords;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--paper); font-family: 'Geist', sans-serif; color: var(--ink); }
 
-  /* Brand lockup */
-  .lockup-h { display: flex; align-items: center; gap: 8px; }
-  .lockup-h .word { font-family: 'Fraunces', serif; font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; font-variation-settings: "opsz" 144; color: var(--ink); }
-  .lockup-h .health { color: var(--stone); }
-  .lockup-h .slash { font-family: 'Geist Mono', monospace; font-weight: 500; color: var(--terra); line-height: 1; }
-  .lockup-h img { display: block; object-fit: contain; }
-
-  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 14px 22px; text-decoration: none; cursor: pointer; border: 1px solid currentColor; transition: all 0.2s; }
-  .btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .btn.terra { background: var(--terra); color: #fff; border-color: var(--terra); }
-  .btn.ghost { background: transparent; color: var(--ink); }
-  .btn:hover { transform: translateY(-1px); }
-
-  .container { width: 100%; max-width: 1440px; margin: 0 auto; }
-
-  /* NAV */
-  .nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 56px; border-bottom: 1px solid var(--rule); background: #fff; position: sticky; top: 0; z-index: 50; }
-  .nav .lockup-h .word { font-size: 22px; }
-  .nav .lockup-h .word.health { font-size: 16px; }
-  .nav .lockup-h .slash { font-size: 28px; }
-  .nav .lockup-h img { height: 32px; }
-  .nav-right { display: flex; align-items: center; gap: 28px; }
-  .nav-right a { font-family: 'Geist', sans-serif; font-weight: 500; font-size: 13px; color: var(--ink); text-decoration: none; }
-  .nav-right a:not(.btn):hover { color: var(--terra); }
-
-  /* HERO */
-  .hero { display: grid; grid-template-columns: 1fr 480px; min-height: 620px; }
-  .hero-left { padding: 80px 56px; display: flex; flex-direction: column; gap: 40px; justify-content: space-between; }
-  .hero-left .kicker { display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); align-self: flex-start; padding: 6px 12px; border: 1px solid var(--terra); border-radius: 100px; }
-  .hero-left .kicker .blink { width: 6px; height: 6px; background: var(--terra); border-radius: 50%; animation: blink 1.6s infinite; }
-  @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.2; } }
-  .hero-left h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 68px; letter-spacing: -0.035em; line-height: 1; margin: 24px 0 0; max-width: 720px; }
-  .hero-left h1 em { color: var(--terra); font-style: italic; font-weight: 600; }
-  .hero-left .lede { font-size: 17px; line-height: 1.55; color: var(--stone); max-width: 540px; }
-  .hero-left .ctas { display: flex; gap: 12px; margin-top: 32px; }
-
-  .hero-right { background: var(--teal); color: var(--paper); padding: 60px 48px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-  .hero-right .palm-bg { position: absolute; right: -40px; bottom: -30px; height: 280px; width: auto; opacity: 0.15; pointer-events: none; }
-  .hero-right .panel-tag { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--terra); text-transform: uppercase; }
-  .hero-right h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; margin: 16px 0 32px; }
-  .hero-right .case-row { display: flex; flex-direction: column; gap: 0; position: relative; z-index: 1; }
-  .hero-right .case { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.12); align-items: baseline; }
-  .hero-right .case .name { font-family: 'Fraunces', serif; font-weight: 500; font-size: 17px; letter-spacing: -0.015em; }
-  .hero-right .case .stat { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.04em; color: #9ab2ae; }
-
-  /* TICKER — infinite horizontal marquee */
-  .ticker { padding: 28px 0; background: #fff; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
-  .ticker .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); padding: 0 56px; }
-  .marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
-  .marquee-track { display: flex; gap: 64px; align-items: center; width: max-content; animation: marquee 60s linear infinite; will-change: transform; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
-  .marquee .logo { height: 36px; width: auto; max-width: 180px; object-fit: contain; opacity: 0.7; filter: grayscale(0.2); transition: opacity 0.2s, filter 0.2s; display: block; flex-shrink: 0; }
-  .marquee .logo:hover { opacity: 1; filter: grayscale(0); }
-  .marquee .logo-text { font-family: 'Fraunces', serif; font-weight: 700; font-size: 26px; letter-spacing: -0.025em; color: var(--ink); opacity: 0.65; transition: opacity 0.2s; flex-shrink: 0; line-height: 1; }
-  .marquee .logo-text:hover { opacity: 1; }
-  .marquee .logo-text.shiftmed { font-family: 'Geist', sans-serif; font-weight: 800; letter-spacing: -0.03em; color: #0a3d3a; text-transform: lowercase; }
-  .marquee .logo-text.elektra { font-family: 'Fraunces', serif; font-weight: 500; font-style: italic; color: #c44569; letter-spacing: -0.02em; }
-
-  /* INTRO / VALUE PROP */
-  .intro { padding: 100px 56px; display: grid; grid-template-columns: 280px 1fr; gap: 64px; border-bottom: 1px solid var(--rule); align-items: start; }
-  .intro .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); }
-  .intro h2 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 52px; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 32px; max-width: 920px; }
-  .intro h2 em { color: var(--terra); font-style: italic; }
-  .intro .body { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .intro .body p { font-size: 16px; line-height: 1.65; color: var(--stone); margin: 0; }
-  .intro .body p strong { color: var(--ink); font-weight: 600; }
-
-  /* STATS BAND */
-  .stats-band { display: grid; grid-template-columns: repeat(4, 1fr); padding: 48px 56px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
-  .stats-band .stat { padding: 0 32px; border-left: 1px solid var(--rule); }
-  .stats-band .stat:first-child { border-left: none; padding-left: 0; }
-  .stats-band .stat .num { font-family: 'Fraunces', serif; font-weight: 700; font-size: 64px; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
-  .stats-band .stat .num em { color: var(--terra); font-style: normal; }
-  .stats-band .stat .label { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); margin-top: 8px; }
-
-  /* SERVICES TABLE */
-  .table-section { padding: 100px 56px; }
-  .table-section .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px; }
-  .table-section .head h2 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; letter-spacing: -0.03em; line-height: 1; margin: 0; max-width: 700px; }
-  .table-section .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .table-section .head .legend { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); }
-  .row { display: grid; grid-template-columns: 60px 280px 1fr 220px 160px; gap: 32px; padding: 28px 0; border-top: 1px solid var(--rule); align-items: baseline; transition: background 0.2s; }
-  .row:hover { background: var(--paper-2); }
-  .row.head-row { padding: 16px 0; border-top: none; border-bottom: 2px solid var(--ink); font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
-  .row.head-row:hover { background: transparent; }
-  .row .num { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--terra); }
-  .row .what { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; }
-  .row .desc { font-size: 14px; color: var(--stone); line-height: 1.55; }
-  .row .for { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink); }
-  .row .when { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--stone); letter-spacing: 0.04em; text-align: right; }
-
-  /* WHY US — comparison */
-  .why { padding: 100px 56px; background: var(--ink); color: var(--paper); }
-  .why .head { display: grid; grid-template-columns: 280px 1fr; gap: 48px; margin-bottom: 96px; align-items: baseline; }
-  .why .head .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); }
-  .why .head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 52px; letter-spacing: -0.03em; line-height: 1; margin: 0; max-width: 800px; }
-  .why .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .compare { display: grid; grid-template-columns: 200px 1fr 1.35fr; border-top: 2px solid var(--terra); }
-  .compare > div { padding: 24px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: flex-start; }
-  .compare .col-label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #9ab2ae; }
-  .compare .col-them { color: #9ab2ae; font-size: 15px; line-height: 1.5; }
-  .compare > .col-us { color: var(--paper); font-size: 15px; line-height: 1.5; border-left: 2px solid var(--terra); padding-left: 26px; display: grid; grid-template-columns: 190px 1fr; gap: 28px; align-items: baseline; }
-  .compare .col-us .us-tag { color: var(--terra); font-weight: 500; }
-  .compare .col-us .us-text { color: var(--paper); }
-  .compare-head { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding-top: 24px !important; padding-bottom: 24px !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
-  .compare-head.them { color: #9ab2ae; }
-  .compare-head.us { color: var(--terra); }
-
-  /* CASE STUDIES */
-  .cases { padding: 100px 56px; border-top: 1px solid var(--rule); }
-  .cases .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px; }
-  .cases .head h2 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; letter-spacing: -0.03em; line-height: 1; margin: 0; }
-  .cases .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .cases .head .all { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); text-decoration: none; }
-  .case-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-  .case-card { background: var(--paper); padding: 32px; display: flex; flex-direction: column; gap: 16px; min-height: 360px; transition: background 0.2s; }
-  .case-card:hover { background: #fff; }
-  .case-card.feature { background: var(--teal); color: var(--paper); position: relative; overflow: hidden; }
-  .case-card.feature::after { content: ''; position: absolute; right: -40px; bottom: -30px; width: 200px; height: 200px; background: radial-gradient(circle, var(--terra) 0%, transparent 60%); opacity: 0.25; }
-  .case-card .meta { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); }
-  .case-card.feature .meta { color: var(--terra); }
-  .case-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
-  .case-card.feature h3 { font-size: 36px; }
-  .case-card p { font-size: 14px; line-height: 1.6; color: var(--stone); margin: 0; }
-  .case-card.feature p { color: rgba(244, 245, 243, 0.85); }
-  .case-card .result { display: flex; gap: 24px; padding-top: 16px; border-top: 1px solid var(--rule); margin-top: auto; position: relative; z-index: 1; }
-  .case-card.feature .result { border-top-color: rgba(255,255,255,0.15); }
-  .case-card .result .r { display: flex; flex-direction: column; gap: 4px; }
-  .case-card .result .r .v { font-family: 'Fraunces', serif; font-weight: 700; font-size: 28px; letter-spacing: -0.025em; line-height: 1; color: var(--ink); }
-  .case-card.feature .result .r .v { color: var(--terra); }
-  .case-card .result .r .l { font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
-  .case-card.feature .result .r .l { color: #9ab2ae; }
-
-  /* PROCESS */
-  .process { padding: 100px 56px; background: var(--paper-2); }
-  .process .head { margin-bottom: 60px; }
-  .process .head .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
-  .process .head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 56px; letter-spacing: -0.03em; line-height: 1; margin: 0 0 16px; max-width: 800px; }
-  .process .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .process .head p { font-size: 17px; color: var(--stone); line-height: 1.6; max-width: 700px; margin: 0; }
-  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-  .phase { background: #fff; padding: 32px; display: flex; flex-direction: column; gap: 16px; min-height: 320px; }
-  .phase .week { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--terra); letter-spacing: 0.16em; text-transform: uppercase; }
-  .phase h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
-  .phase .desc { font-size: 13px; color: var(--stone); line-height: 1.6; flex: 1; }
-  .phase ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .phase ul li { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--ink); padding-left: 12px; position: relative; }
-  .phase ul li::before { content: '→'; position: absolute; left: 0; color: var(--terra); }
-
-  /* TEAM */
-  .team-band { padding: 100px 56px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: #fff; }
-  .team-band .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
-  .team-band h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 52px; letter-spacing: -0.03em; line-height: 1; margin: 0 0 56px; max-width: 900px; }
-  .team-band h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-  .partner-card { background: var(--paper); border: 1px solid var(--rule); padding: 36px; display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: start; }
-  .partner-card .avatar { width: 140px; height: 140px; background: var(--ink); color: var(--terra); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 64px; letter-spacing: -0.04em; overflow: hidden; }
-  .partner-card .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .partner-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; margin: 0; }
-  .partner-card .role { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin: 4px 0 14px; }
-  .partner-card p { font-size: 14px; line-height: 1.6; color: var(--stone); margin: 0; }
-  .partner-card .past { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--ink); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
-  .partner-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .partner-card .tag { font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); padding: 4px 8px; border: 1px solid var(--rule); background: #fff; }
-
-  /* TESTIMONIALS */
-  .testimonials { padding: 100px 56px; }
-  .testimonials .head { margin-bottom: 56px; }
-  .testimonials .head .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
-  .testimonials .head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 52px; letter-spacing: -0.03em; line-height: 1; margin: 0; max-width: 900px; }
-  .testimonials .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .quotes { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-  .quote-card { background: var(--paper); padding: 36px; display: flex; flex-direction: column; gap: 24px; }
-  .quote-card.lead { background: #fff; }
-  .quote-card .q { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink); }
-  .quote-card.lead .q { font-size: 32px; line-height: 1.2; }
-  .quote-card .q em { color: var(--terra); font-style: italic; }
-  .quote-card .att { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--rule); }
-  .quote-card .att .av { width: 36px; height: 36px; background: var(--terra); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 600; font-size: 14px; border-radius: 50%; }
-  .quote-card .att .meta { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--stone); line-height: 1.4; }
-  .quote-card .att .meta strong { color: var(--ink); display: block; font-weight: 600; }
-
-  /* APPROACH PRINCIPLES */
-  .principles { padding: 100px 56px; background: var(--teal); color: var(--paper); }
-  .principles .head { display: grid; grid-template-columns: 280px 1fr; gap: 48px; margin-bottom: 56px; align-items: baseline; }
-  .principles .head .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); }
-  .principles .head h2 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 52px; letter-spacing: -0.03em; line-height: 1.05; margin: 0; max-width: 800px; }
-  .principles .head h2 em { color: var(--terra); font-style: italic; }
-  .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 56px; }
-  .principle { padding: 32px 0 24px; border-top: 1px solid rgba(255,255,255,0.15); display: flex; flex-direction: column; gap: 14px; }
-  .principle .n { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--terra); letter-spacing: 0.16em; }
-  .principle h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
-  .principle p { font-size: 14px; line-height: 1.6; color: #c4d2cf; margin: 0; }
-  .principle.cta-cell { background: rgba(217, 119, 87, 0.08); padding: 32px 28px 28px; border-top: 1px solid var(--terra); }
-  .principle.cta-cell h3 { color: var(--paper); }
-  .principle.cta-cell p { color: #c4d2cf; flex: 1; }
-  .principle.cta-cell a { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); text-decoration: none; align-self: flex-start; padding-bottom: 4px; border-bottom: 1px solid var(--terra); }
-  @media (max-width: 980px) { .principles-grid { grid-template-columns: 1fr; gap: 0; } }
-
-  /* WRITING / NOTES */
-  .writing { padding: 100px 56px; border-top: 1px solid var(--rule); }
-  .writing .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px; }
-  .writing .head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 52px; letter-spacing: -0.03em; line-height: 1; margin: 0; }
-  .writing .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .writing .head .all { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); text-decoration: none; }
-  .articles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .article { display: flex; flex-direction: column; gap: 12px; cursor: pointer; }
-  .article .cover { aspect-ratio: 4/3; background: var(--paper-2); border: 1px solid var(--rule); padding: 24px; display: flex; align-items: flex-end; position: relative; overflow: hidden; transition: transform 0.3s; }
-  .article:hover .cover { transform: translateY(-4px); }
-  .article .cover .pat { position: absolute; inset: 0; opacity: 0.4; }
-  .article .cover.a1 { background: var(--terra); }
-  .article .cover.a1 .pat { background: repeating-linear-gradient(45deg, transparent 0, transparent 8px, rgba(255,255,255,0.2) 8px, rgba(255,255,255,0.2) 9px); }
-  .article .cover.a2 { background: var(--teal); }
-  .article .cover.a2 .pat { background: radial-gradient(circle at 30% 30%, var(--terra) 0%, transparent 50%); }
-  .article .cover.a3 { background: var(--sage); }
-  .article .cover.a3 .pat { background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 100%); }
-  .article .cover .num { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
-  .article .meta { display: flex; gap: 16px; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
-  .article .meta .cat { color: var(--terra); }
-  .article h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
-  .article p { font-size: 14px; line-height: 1.55; color: var(--stone); margin: 0; }
-
-  /* FAQ */
-  .faq { padding: 100px 56px; background: var(--paper-2); border-top: 1px solid var(--rule); }
-  .faq .wrap { display: grid; grid-template-columns: 360px 1fr; gap: 64px; align-items: start; }
-  .faq .head .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
-  .faq .head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 48px; letter-spacing: -0.03em; line-height: 1; margin: 0; }
-  .faq .head h2 em { color: var(--terra); font-style: italic; font-weight: 500; }
-  .faq .head p { font-size: 14px; line-height: 1.6; color: var(--stone); margin: 24px 0 0; }
-  .faq-list { display: flex; flex-direction: column; }
-  .qa { border-top: 1px solid var(--rule); padding: 24px 0; cursor: pointer; }
-  .qa:last-child { border-bottom: 1px solid var(--rule); }
-  .qa summary { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; list-style: none; cursor: pointer; }
-  .qa summary::-webkit-details-marker { display: none; }
-  .qa h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; margin: 0; flex: 1; }
-  .qa .toggle { font-family: 'Geist Mono', monospace; font-size: 18px; color: var(--terra); transition: transform 0.25s ease; }
-  .qa[open] .toggle { transform: rotate(45deg); }
-  /* Bidirectional FAQ animation via grid-template-rows. Works in all
-     modern browsers (Chrome, Safari, Firefox). The .a-wrap is always
-     rendered (display: grid !important overrides default <details>
-     hiding), with rows transitioning between 0fr and 1fr to expand/
-     collapse the inner answer. */
-  .qa .a-wrap { display: grid !important; grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px);
-                transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1),
-                            opacity 240ms cubic-bezier(0.4, 0, 0.2, 1),
-                            transform 240ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .qa[open] .a-wrap { grid-template-rows: 1fr; opacity: 1; transform: translateY(0); }
-  .qa .a-wrap > .a { overflow: hidden; min-height: 0; }
-  .qa .a { font-size: 15px; line-height: 1.65; color: var(--stone); max-width: 720px; margin: 0; padding-top: 16px; }
-
-  /* CTA */
-  .cta-block { background: var(--terra); color: #fff; padding: 100px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; overflow: hidden; }
-  .cta-block .palm-deco { position: absolute; right: -60px; top: -40px; height: 360px; opacity: 0.18; }
-  .cta-block h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 60px; letter-spacing: -0.03em; line-height: 1; margin: 0; position: relative; z-index: 1; }
-  .cta-block .body { font-size: 16px; line-height: 1.6; opacity: 0.92; max-width: 480px; position: relative; z-index: 1; }
-  .cta-block .body p + p { margin-top: 12px; }
-  .cta-block .palm-mini { height: 80px; vertical-align: -20px; }
-  .cta-block .palm-spot { display: inline-block; height: 110px; width: 110px; vertical-align: middle; margin: 0 0 0 80px; background-image: url('uploads/palm-recolored.png'); background-size: contain; background-repeat: no-repeat; background-position: center; }
-
-  /* CONTACT STRIP */
-  .contact { padding: 80px 56px; background: var(--paper); border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
-  .contact .col .label { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 20px; }
-  .contact .col h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 32px; letter-spacing: -0.025em; line-height: 1.1; margin: 0; }
-  .contact .col h3 a { color: var(--ink); text-decoration: none; }
-  .contact .col h3 a:hover { color: var(--terra); }
-  .contact .col p { font-size: 14px; line-height: 1.55; color: var(--stone); margin: 12px 0 0; }
-
-  /* FOOTER */
-  .foot { background: var(--ink); color: var(--paper); padding: 80px 56px 40px; }
-  .foot-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-  .foot h4 { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin: 0 0 16px; font-weight: 500; }
-  .foot a { display: block; color: var(--paper); text-decoration: none; font-size: 14px; padding: 6px 0; }
-  .foot a:hover { color: var(--terra); }
-  .foot .brand .lockup-h .word { color: var(--paper); font-size: 24px; }
-  .foot .brand .lockup-h .word.health { color: #9ab2ae; font-size: 18px; }
-  .foot .brand .lockup-h .slash { font-size: 32px; }
-  .foot .brand .lockup-h img { height: 36px; }
-  .foot .brand .tag { margin-top: 16px; font-size: 13px; color: #9ab2ae; max-width: 320px; line-height: 1.5; }
-  .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; }
-  .foot-bottom .meta { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #9ab2ae; text-transform: uppercase; }
-  .foot-bottom .legal { display: flex; gap: 24px; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
-  .foot-bottom .legal a { color: #9ab2ae; padding: 0; }
-
-  /* ============================================================
-     RESPONSIVE / MOBILE
-     ============================================================ */
-  img { max-width: 100%; }
-  .nav-burger { display: none; }
-
-  /* --- Tablet --- */
+  .hero2 { display: grid; grid-template-columns: 1fr 400px; gap: 72px; padding: 88px 56px 72px; align-items: center; }
+  .hero2 h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 72px; letter-spacing: -0.035em; line-height: 1.02; margin: 0; }
+  .hero2 h1 em { color: var(--terra); font-style: italic; font-weight: 600; }
+  .hero2 .lede { font-size: 20px; line-height: 1.6; color: var(--stone); margin: 32px 0 0; max-width: 760px; }
+  .hero2 .ctas { display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; }
+  .hero2 .ctas .btn { padding: 18px 28px; }
+  .hero2 .portrait { margin: 0; }
+  .hero2 .portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .hero2 .portrait figcaption { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); margin-top: 12px; }
+  .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 48px 56px 88px; }
+  .roles h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em; margin: 0 0 6px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .roles p { font-size: 16px; color: var(--stone); margin: 0; }
+  .people { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; }
+  .person { background: #fff; border: 1px solid var(--rule); padding: 36px; display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: start; }
+  .person.small { grid-template-columns: 96px 1fr; }
+  .person img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .person h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .person.small h3 { font-size: 24px; }
+  .person .role { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin-bottom: 14px; }
+  .person p { font-size: 15px; line-height: 1.6; color: var(--stone); margin: 0 0 14px; }
+  .person a.more { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); text-decoration: none; border-bottom: 1px solid var(--terra); padding-bottom: 3px; }
+  .how-band { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .how-band p { font-size: 17px; line-height: 1.65; color: #c4d2cf; margin: 0 0 16px; }
+  .how-band .sec-h2 { margin-bottom: 0; }
   @media (max-width: 1080px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; }
-    .intro { grid-template-columns: 1fr; gap: 36px; }
-    .why .head, .principles .head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
-    .case-grid, .quotes { grid-template-columns: 1fr 1fr; }
-    .case-grid > .case-card.feature { grid-column: span 2; }
-    .quotes > .quote-card.lead { grid-column: span 2; }
-    .process-grid { grid-template-columns: repeat(2, 1fr); }
-    .articles { grid-template-columns: repeat(2, 1fr); }
-    .partners { grid-template-columns: 1fr; }
-    .faq .wrap { grid-template-columns: 1fr; gap: 40px; }
-    .cta-block { grid-template-columns: 1fr; gap: 32px; }
-    .contact { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
-    .foot-top { grid-template-columns: 1fr 1fr; gap: 40px; }
-    .principles-grid { grid-template-columns: 1fr 1fr; gap: 0 40px; }
-    .eco-teaser-stats { grid-template-columns: 1fr 1fr !important; }
+    .hero2 { grid-template-columns: 1fr; gap: 40px; }
+    .hero2 .portrait { max-width: 320px; }
+    .roles { grid-template-columns: 1fr 1fr; }
+    .people { grid-template-columns: 1fr; }
+    .how-band { grid-template-columns: 1fr; gap: 28px; }
   }
-
-  /* --- Nav → hamburger --- */
-  @media (max-width: 860px) {
-    .nav { flex-wrap: wrap; padding: 16px 20px; }
-    .nav-burger { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 5px; width: 44px; height: 36px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--ink); transition: transform 0.25s ease, opacity 0.2s ease; }
-    .nav-right { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; margin-top: 14px; }
-    .nav-toggle:checked ~ .nav-right { display: flex; }
-    .nav-right a:not(.btn) { padding: 15px 2px; font-size: 16px; border-top: 1px solid var(--rule); }
-    .nav-right a.btn { margin-top: 16px; justify-content: center; padding: 16px 22px; }
-    .nav-toggle:checked ~ .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-toggle:checked ~ .nav-burger span:nth-child(2) { opacity: 0; }
-    .nav-toggle:checked ~ .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  }
-
-  /* --- Phone --- */
   @media (max-width: 720px) {
-    .hero-left { padding: 48px 20px; gap: 28px; }
-    .hero-left h1 { font-size: 40px; }
-    .hero-left .lede { font-size: 16px; }
-    .hero-left .ctas { flex-wrap: wrap; }
-    .hero-right { padding: 40px 20px; }
-    .ticker .label { padding: 0 20px; }
-
-    .intro { padding: 56px 20px; }
-    .intro h2 { font-size: 34px; }
-    .intro .body { grid-template-columns: 1fr; gap: 22px; }
-
-    .stats-band { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding: 40px 20px; }
-    .stats-band .stat { padding: 0; border-left: none; }
-    .stats-band .stat .num { font-size: 46px; }
-
-    .table-section { padding: 56px 20px; }
-    .table-section .head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 32px; }
-    .table-section .head h2 { font-size: 34px; }
-    .row { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
-    .row.head-row { display: none; }
-    .row .what { font-size: 20px; }
-    .row .when { text-align: left; }
-
-    .why { padding: 56px 20px; }
-    .why .head { margin-bottom: 40px; }
-    .why .head h2 { font-size: 34px; }
-    .compare { grid-template-columns: 1fr; }
-    .compare > .compare-head { display: none; }
-    .compare > div { padding: 14px 0; }
-    .compare .col-label { color: var(--terra); padding-top: 22px; padding-bottom: 2px; border-bottom: none; }
-    .compare .col-them { padding-top: 2px; border-bottom: none; }
-    .compare .col-them::before { content: 'Typical — '; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #7e8f8a; }
-    .compare > .col-us { grid-template-columns: 1fr; gap: 4px; border-left: 2px solid var(--terra); padding-left: 18px; }
-
-    .cases { padding: 56px 20px; }
-    .cases .head h2 { font-size: 34px; }
-    .case-grid { grid-template-columns: 1fr; }
-    .case-grid > .case-card.feature { grid-column: auto; }
-    .case-card { min-height: 0; }
-    .case-card.feature h3 { font-size: 30px; }
-
-    .process { padding: 56px 20px; }
-    .process .head h2 { font-size: 34px; }
-    .process-grid { grid-template-columns: 1fr; }
-    .phase { min-height: 0; }
-    .eco-teaser-stats { grid-template-columns: 1fr 1fr !important; margin-bottom: 32px; }
-    .eco-teaser-stats > div { padding: 22px !important; }
-    .eco-teaser-stats > div > div:first-child { font-size: 44px !important; }
-
-    .team-band { padding: 56px 20px; }
-    .team-band h2 { font-size: 34px; margin-bottom: 36px; }
-    .partner-card { grid-template-columns: 1fr; gap: 20px; padding: 28px; }
-    .partner-card .avatar { width: 96px; height: 96px; font-size: 44px; }
-
-    .testimonials { padding: 56px 20px; }
-    .testimonials .head h2 { font-size: 34px; }
-    .quotes { grid-template-columns: 1fr; }
-    .quotes > .quote-card.lead { grid-column: auto; }
-    .quote-card .q { font-size: 20px; }
-    .quote-card.lead .q { font-size: 26px; }
-
-    .principles { padding: 56px 20px; }
-    .principles .head h2 { font-size: 34px; }
-    .principles-grid { grid-template-columns: 1fr; gap: 0; }
-
-    .writing { padding: 56px 20px; }
-    .writing .head { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .writing .head h2 { font-size: 34px; }
-    .articles { grid-template-columns: 1fr; }
-
-    .faq { padding: 56px 20px; }
-    .faq .head h2 { font-size: 34px; }
-
-    .cta-block { padding: 56px 20px; gap: 24px; }
-    .cta-block h2 { font-size: 38px; }
-    .cta-block .palm-spot { margin: 0 0 0 20px; height: 70px; width: 70px; }
-
-    .contact { grid-template-columns: 1fr; gap: 36px; padding: 56px 20px; }
-    .contact .col h3 { font-size: 26px; }
-
-    .foot { padding: 56px 20px 32px; }
-    .foot-top { grid-template-columns: 1fr; gap: 32px; padding-bottom: 36px; }
-    .foot-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
-    .foot-bottom .legal { flex-wrap: wrap; gap: 14px; }
+    .hero2 { padding: 48px 20px 40px; }
+    .hero2 h1 { font-size: 42px; }
+    .hero2 .lede { font-size: 17px; margin-top: 24px; }
+    .hero2 .ctas .btn { flex: 1 1 100%; justify-content: center; }
+    .hero2 .portrait { max-width: 200px; }
+    .roles { padding: 24px 20px 56px; gap: 20px; }
+    .roles h3 { font-size: 26px; }
+    .person, .person.small { grid-template-columns: 1fr; padding: 28px 22px; }
+    .person img { max-width: 140px; }
   }
+
 </style>
-<meta name="description" content="Bayshore Health is a healthcare BD and revenue advisory in Tampa, FL. Fractional BD, GTM strategy, deal sprints, and RevOps for healthcare companies from seed to Series C." />
+<meta name="description" content="Adam Teitelman and Mike Maseda advise health tech companies on working with health plans and health systems. Founder, investor and advisor to 40 companies." />
 <link rel="canonical" href="https://www.bayshore.health/" />
 <meta property="og:site_name" content="Bayshore Health" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Bayshore Health — Healthcare BD & Revenue Advisory" />
-<meta property="og:description" content="Bayshore Health is a healthcare BD and revenue advisory in Tampa, FL. Fractional BD, GTM strategy, deal sprints, and RevOps for healthcare companies from seed to Series C." />
+<meta property="og:title" content="Bayshore Health | Adam Teitelman, Health Tech Founder, Investor and Advisor" />
+<meta property="og:description" content="Adam Teitelman and Mike Maseda advise health tech companies on working with health plans and health systems. Founder, investor and advisor to 40 companies." />
 <meta property="og:url" content="https://www.bayshore.health/" />
-<meta property="og:image" content="https://www.bayshore.health/uploads/palm-recolored.png" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://www.bayshore.health/uploads/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.bayshore.health/uploads/og-card.png" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -461,7 +85,7 @@
  "name": "Bayshore Health",
  "url": "https://www.bayshore.health/",
  "email": "hello@bayshore.health",
- "description": "Bayshore Health is a healthcare BD and revenue advisory in Tampa, FL. Fractional BD, GTM strategy, deal sprints, and RevOps for healthcare companies from seed to Series C.",
+ "description": "Adam Teitelman and Mike Maseda advise health tech companies on working with health plans and health systems.",
  "address": {
   "@type": "PostalAddress",
   "addressLocality": "Tampa",
@@ -469,11 +93,12 @@
   "addressCountry": "US"
  },
  "areaServed": "US",
- "image": "https://www.bayshore.health/uploads/palm-recolored.png",
+ "image": "https://www.bayshore.health/uploads/og-card.png",
  "founder": [
   {
    "@type": "Person",
-   "name": "Adam Teitelman"
+   "name": "Adam Teitelman",
+   "jobTitle": "Founder, investor and advisor"
   },
   {
    "@type": "Person",
@@ -481,555 +106,183 @@
   }
  ],
  "knowsAbout": [
-  "healthcare sales",
-  "healthcare go-to-market",
-  "fractional business development",
-  "revenue operations",
-  "value-based care",
   "health plans",
-  "IDNs",
-  "digital health",
-  "AI-native GTM"
- ],
- "hasOfferCatalog": {
-  "@type": "OfferCatalog",
-  "name": "Practices",
-  "itemListElement": [
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Sales strategy & execution",
-     "provider": {
-      "@id": "https://www.bayshore.health/#org"
-     }
-    }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Fractional BD & healthcare GTM advisory",
-     "provider": {
-      "@id": "https://www.bayshore.health/#org"
-     }
-    }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Deal sprint / close support",
-     "provider": {
-      "@id": "https://www.bayshore.health/#org"
-     }
-    }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "RevOps & RevTech",
-     "provider": {
-      "@id": "https://www.bayshore.health/#org"
-     }
-    }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "AI-native GTM design",
-     "provider": {
-      "@id": "https://www.bayshore.health/#org"
-     }
-    }
-   }
-  ]
- }
+  "health systems",
+  "payer strategy",
+  "provider strategy",
+  "health tech investing",
+  "board advising",
+  "digital health"
+ ]
 }
 </script>
 </head>
 <body>
-
 <div class="container">
 
   <!-- NAV -->
   <div class="nav">
+    <a href="/" aria-label="Bayshore Health home">
     <div class="lockup-h">
       <div style="display:flex; flex-direction:column; line-height:0.85;">
         <div class="word">Bayshore</div>
         <div class="word health">Health</div>
       </div>
-      <div class="slash">/</div>
-      <img src="uploads/palm-recolored.png" alt="palm" />
+      <img src="uploads/palm-recolored.png" alt="" />
     </div>
+    </a>
     <input type="checkbox" id="navToggle" class="nav-toggle" hidden />
     <label for="navToggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
     <div class="nav-right">
-      <a href="ecosystem.html">Executive Ecosystem</a>
-      <a class="btn terra" style="padding:10px 18px;" href="contact.html">Book consultation →</a>
+      <a href="team.html">About</a>
+      <a href="practice.html">How we help</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <a class="btn terra" style="padding:10px 18px;" href="contact.html">Start a conversation</a>
     </div>
   </div>
 
   <!-- HERO -->
-  <div class="hero">
-    <div class="hero-left">
-      <div>
-        <div class="kicker"><span class="blink"></span>Booking Q3 engagements · Tampa &amp; SF</div>
-        <h1>Healthcare sales is <em>different</em>. Your motion should be too.</h1>
-      </div>
-      <div>
-        <div class="lede">Bayshore is a two-partner operator firm embedding inside healthcare innovators as a fractional revenue function. We build sales infrastructure, open hospital and health-plan doors, and drive deal velocity — not in a deck, but in your CRM, on your calls, against real deals.</div>
-        <div class="ctas">
-          <a class="btn solid" href="contact.html">Book a consultation call →</a>
-          <a class="btn ghost" href="ecosystem.html">See the network</a>
-        </div>
-      </div>
-    </div>
-    <div class="hero-right">
-      <img src="uploads/palm-recolored.png" alt="" class="palm-bg" />
-      <div>
-        <div class="panel-tag">→ Where we operate</div>
-        <h2>Four buyer landscapes. Real relationships in each.</h2>
-      </div>
-      <div class="case-row">
-        <div class="case">
-          <div>
-            <div class="name">Hospital systems &amp; IDNs</div>
-            <div class="stat">C-suite + clinical leadership engagement</div>
-          </div>
-          <div class="stat">→ 01</div>
-        </div>
-        <div class="case">
-          <div>
-            <div class="name">MSOs &amp; IPAs</div>
-            <div class="stat">Risk-bearing medical groups · COO &amp; operations leadership</div>
-          </div>
-          <div class="stat">→ 02</div>
-        </div>
-        <div class="case">
-          <div>
-            <div class="name">Health plans &amp; value-based care</div>
-            <div class="stat">Risk-based contracting · outcomes programs</div>
-          </div>
-          <div class="stat">→ 03</div>
-        </div>
-        <div class="case">
-          <div>
-            <div class="name">Healthcare AI &amp; digital health</div>
-            <div class="stat">Early POC identification · enterprise sales</div>
-          </div>
-          <div class="stat">→ 04</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TICKER — infinite marquee of partner wordmarks -->
-  <div class="ticker">
-    <div class="label">Operating in the trenches at →</div>
-    <div class="marquee">
-      <div class="marquee-track" id="logoTrack">
-        <img class="logo" src="logos/koda-health.png" alt="Koda Health" title="Koda Health" />
-        <img class="logo" src="logos/guaranteed.png" alt="Guaranteed" title="Guaranteed" />
-        <img class="logo" src="logos/serif-health.png" alt="Serif Health" title="Serif Health" />
-        <img class="logo" src="logos/ellipsis-health.png" alt="Ellipsis Health" title="Ellipsis Health" />
-        <img class="logo" src="logos/fiton-health.svg" alt="FitOn Health" title="FitOn Health" />
-        <span class="logo-text shiftmed" title="ShiftMed">shiftmed</span>
-        <img class="logo" src="logos/diagnostic-robotics.png" alt="Diagnostic Robotics" title="Diagnostic Robotics" />
-        <img class="logo" src="logos/heartbeat-health.svg" alt="Heartbeat Health" title="Heartbeat Health" />
-        <span class="logo-text elektra" title="Elektra Health">Elektra Health</span>
-        <img class="logo" src="logos/lunajoy.png" alt="LunaJoy" title="LunaJoy" />
-        <img class="logo" src="logos/kento-health.png" alt="Kento Health" title="Kento Health" />
-      </div>
-    </div>
-  </div>
-  <script>
-    // Duplicate logo set as cloned DOM nodes so the keyframe -50% translate loops seamlessly.
-    // If a logo image fails to load, replace it with a styled wordmark from its alt text.
-    (function(){
-      var track = document.getElementById('logoTrack');
-      if (!track) return;
-      var originals = Array.prototype.slice.call(track.children);
-      originals.forEach(function(node){ track.appendChild(node.cloneNode(true)); });
-      track.querySelectorAll('img.logo').forEach(function(img){
-        img.addEventListener('error', function(){
-          var span = document.createElement('span');
-          span.className = 'logo-text';
-          span.title = img.alt;
-          span.textContent = img.alt;
-          img.replaceWith(span);
-        });
-      });
-    })();
-
-    // FAQ animation now handled entirely by CSS — see .qa .a rule.
-  </script>
-
-  <!-- INTRO -->
-  <div class="intro">
+  <div class="hero2">
     <div>
-      <div class="label">§ 01 — The premise</div>
-    </div>
-    <div>
-      <h2>Healthcare doesn't sell like other markets. The buyer, the user, and the person actually <em>deciding</em> are almost never the same.</h2>
-      <div class="body">
-        <p><strong>The buyer signs the contract. The user touches the product. The decision-maker</strong> — usually a clinical leader, a service-line head, or a committee a layer above — weighs patient care, financials, clinical risk, and operational drag in the same conversation. These are matrixed organizations that don't map neatly onto an org chart, and mapping them is the entire job. The deck and the demo are the smallest part of it.</p>
-        <p><strong>Money and brand don't decide it.</strong> The biggest checks and the loudest logos still lose pursuits to the smaller vendor with a better answer for patient outcomes. Healthcare buyers pick what improves care first and is defensible second — and we've spent fifteen years inside that calculus, running your motion against it, not against a SaaS playbook from the last fundraise.</p>
+      <h1>Health tech founders call me when they need a health plan or health system to <em>say yes.</em></h1>
+      <p class="lede">I'm Adam Teitelman: a two time founder, angel investor and operator who has advised 40 health tech companies on selling to health plans and health systems. Bayshore Health is how founders work with me.</p>
+      <div class="ctas">
+        <a class="btn terra" href="contact.html">Start a conversation</a>
+        <a class="btn ghost" href="#companies">Selected companies</a>
       </div>
     </div>
+    <figure class="portrait">
+      <img src="team/adam.jpg" alt="Adam Teitelman" />
+      <figcaption>Adam Teitelman · Founder, investor, advisor</figcaption>
+    </figure>
   </div>
 
-  <!-- STATS -->
-  <div class="stats-band">
-    <div class="stat"><div class="num"><em>40+</em></div><div class="label">Healthtech engagements</div></div>
-    <div class="stat"><div class="num">15+</div><div class="label">Years inside healthcare</div></div>
-    <div class="stat"><div class="num">$210M</div><div class="label">Pipeline Built</div></div>
-    <div class="stat"><div class="num">11→6</div><div class="label">Avg. cycle compression (mo.)</div></div>
+  <div class="roles">
+    <div><h3>Founder</h3><p>Two exits</p></div>
+    <div><h3>Investor</h3><p>Angel and fund LP</p></div>
+    <div><h3>Operator</h3><p>Inside the deals, not beside them</p></div>
+    <div><h3>Advisor</h3><p>40 health tech companies</p></div>
   </div>
 
-  <!-- SERVICES TABLE -->
-  <div class="table-section" id="practice">
-    <div class="head">
-      <h2>What we do, <em>plainly</em>.</h2>
-      <div class="legend">→ Engagements · Practice · Timing</div>
-    </div>
-    <div class="row head-row">
-      <div>NO.</div>
-      <div>PRACTICE</div>
-      <div>WHAT YOU GET</div>
-      <div>BUILT FOR</div>
-      <div style="text-align:right;">TIMING</div>
-    </div>
-    <div class="row">
-      <div class="num">01</div>
-      <div class="what">Sales strategy &amp; execution</div>
-      <div class="desc">End-to-end pipeline design and management. Stage-gated playbooks with defined exit criteria. Deal inspection and forecast discipline that holds up to a board meeting — and when the time comes, the founder-to-AE handoff plan that keeps the deal pattern intact through ramp.</div>
-      <div class="for">SEED · SERIES A · B · C</div>
-      <div class="when">Project · 8–16 wks</div>
-    </div>
-    <div class="row">
-      <div class="num">02</div>
-      <div class="what">Fractional BD &amp; healthcare GTM advisory</div>
-      <div class="desc">Adam at your leadership table as the head of revenue function — pipeline reviews, board prep, AE coaching, hiring loops — paired with the buyer-side playbook for hospitals, IDNs, health plans, value-based care, and post-acute. The relationships and the motion design for the buyers other consultancies can't reach.</div>
-      <div class="for">SEED · SERIES A · B</div>
-      <div class="when">Retainer 12 mo. min · or project</div>
-    </div>
-    <div class="row">
-      <div class="num">03</div>
-      <div class="what">Deal sprint / close support</div>
-      <div class="desc">Tactical support to close a single active procurement cycle. We embed alongside your AE — security review, MSA redlines, executive sponsorship, champion enablement — and don't leave until the docusign hits. Aligned by design: a portion of fee is contingent on closed-won.</div>
-      <div class="for">ANY STAGE</div>
-      <div class="when">Sprint · 4–8 wks</div>
-    </div>
-    <div class="row">
-      <div class="num">04</div>
-      <div class="what">RevOps &amp; RevTech</div>
-      <div class="desc">Coverage-ratio analysis, stage-conversion math, win/loss interviews, qualification model, CRM hygiene — paired with a full sales-tech stack audit and rebuild, and AI woven into the motion itself, not just the product. The plumbing layer beneath the playbook.</div>
-      <div class="for">SERIES A · B+</div>
-      <div class="when">Project · 6–8 wks</div>
-    </div>
-    <div class="row">
-      <div class="num">05</div>
-      <div class="what">AI-native GTM design</div>
-      <div class="desc">Positioning, packaging, and pricing for AI and agentic products in healthcare — where the buyer doesn't have a category yet. ICP work that filters for early adopters willing to do the integration. Reference patterns for how an AI lands inside a clinical or operational workflow without breaking what's already working.</div>
-      <div class="for">AI · SEED · SERIES A</div>
-      <div class="when">Project · 6–8 wks</div>
+  <!-- NUMBERS -->
+  <div class="sec alt">
+    <div class="stat-grid">
+      <div class="s"><div class="n">40</div><div class="l">Health tech companies advised</div></div>
+      <div class="s"><div class="n">15+</div><div class="l">Years in healthcare</div></div>
+      <div class="s"><div class="n">2</div><div class="l">Exits</div></div>
+      <div class="s"><div class="n">15+</div><div class="l">Health tech investments, plus 5 funds</div></div>
     </div>
   </div>
 
-  <!-- WHY US -->
-  <div class="why">
-    <div class="head">
-      <div class="label">§ 02 — Why us, specifically</div>
-      <h2>What you're <em>actually</em> hiring when you hire Bayshore.</h2>
+  <!-- SELECTED COMPANIES -->
+  <div class="sec" id="companies">
+    <div class="eyebrow">Selected companies</div>
+    <h2 class="sec-h2">A few of the founders I work with.</h2>
+    <div class="co-grid">
+      <div class="co-card"><h3>Ellipsis Health</h3><p>Sage, the autonomous AI care manager for health systems and plans</p></div>
+      <div class="co-card"><h3>myLaurel</h3><p>Acute and hospital level care in the home</p></div>
+      <div class="co-card"><h3>ShiftMed</h3><p>On demand nursing workforce for health systems</p></div>
+      <div class="co-card"><h3>NantHealth</h3><p>Payer and provider connectivity and oncology decision support</p></div>
     </div>
-    <div class="compare">
-      <div class="compare-head" style="border-left:none;"></div>
-      <div class="compare-head them">A typical sales consultancy</div>
-      <div class="compare-head us">Bayshore</div>
-
-      <div class="col-label">Who shows up</div>
-      <div class="col-them">Senior partner sells, pod of associates delivers — most of them under thirty, none with a sales bag.</div>
-      <div class="col-us"><span class="us-tag">Adam or Mike, personally.</span><span class="us-text">Same person who pitches you closes alongside your team. No pod, no swap-out at week three.</span></div>
-
-      <div class="col-label">What you get</div>
-      <div class="col-them">A 60-slide deck and a Notion workspace.</div>
-      <div class="col-us"><span class="us-tag">A working motion.</span><span class="us-text">CRM rebuilt, playbook in your team's hands, deals in flight, hires made, board update written.</span></div>
-
-      <div class="col-label">How we measure</div>
-      <div class="col-them">Hours billed, deliverables shipped.</div>
-      <div class="col-us"><span class="us-tag">Closed-won revenue and cycle time.</span><span class="us-text">If we don't move the metrics, we don't get the renewal. We're aligned by design.</span></div>
-
-      <div class="col-label">Healthcare depth</div>
-      <div class="col-them">Generalists who'll learn your buyers on your dime.</div>
-      <div class="col-us"><span class="us-tag">Fifteen years inside.</span><span class="us-text">Hospitals, health plans, VBC, post-acute, AI. We don't ramp on healthcare — we already know it.</span></div>
-
-      <div class="col-label">Network</div>
-      <div class="col-them">A LinkedIn search.</div>
-      <div class="col-us"><span class="us-tag">Warm intros to the buyers we know.</span><span class="us-text">CMOs, CNOs, VBC contracting leads, post-acute heads. From actual relationships, not cold outreach.</span></div>
-
-      <div class="col-label">Exit</div>
-      <div class="col-them">Annual retainers that quietly auto-renew.</div>
-      <div class="col-us"><span class="us-tag">A handoff plan from day one.</span><span class="us-text">We tell you when you no longer need us — and we mean it.</span></div>
-    </div>
+    <p class="fine">A selection, not a roster.</p>
   </div>
 
-  <!-- CASE STUDIES -->
-  <div class="cases" id="cases">
-    <div class="head">
+  <!-- BUYER SIDE -->
+  <div class="sec white">
+    <div class="buyer-grid">
       <div>
-        <h2>Recent <em>engagements</em>.</h2>
+        <div class="eyebrow">The buyer side</div>
+        <h2 class="sec-h2">Health systems and health plans we've worked with.</h2>
+        <p>We work with health systems and health plans across the country. We name them here only with their permission.</p>
+      </div>
+      <div class="work-card">
+        <div class="k">Selected work</div>
+        <h3>LCMC Health</h3>
+        <p>Work with LCMC Health, the New Orleans health system.</p>
       </div>
     </div>
-    <div class="case-grid">
-      <div class="case-card feature">
-        <div class="meta">→ Featured · Enterprise · Healthcare data</div>
-        <h3>Built a price-transparency GTM motion from a standing start.</h3>
-        <p>An enterprise healthcare-data company brought a price-transparency offering into a market that hadn't formed yet — payors, employers, and providers were all still sorting through the new CMS data, and no one had a category-defining motion. We designed the segmentation, positioning, and outbound playbook, ran the first reference cohort, and handed off a live pipeline to the commercial team.</p>
-        <div class="result">
-          <div class="r"><div class="v">12 wks</div><div class="l">Motion in market</div></div>
-          <div class="r"><div class="v">4</div><div class="l">Buyer segments validated</div></div>
-          <div class="r"><div class="v">Live</div><div class="l">Pipeline at handoff</div></div>
-        </div>
+  </div>
+
+  <!-- HOW I HELP -->
+  <div class="sec alt" id="help">
+    <div class="eyebrow">How I help</div>
+    <h2 class="sec-h2">Three things, done well.</h2>
+    <div class="help-list">
+      <div class="help-card">
+        <h3>Payer and provider strategy</h3>
+        <p>Who really decides, what they need to believe and how to sequence the path to a contract.</p>
       </div>
-      <div class="case-card">
-        <div class="meta">→ Enterprise close · Clinical workforce</div>
-        <h3>Closed a top-25 IDN — $12M ARR.</h3>
-        <p>A clinical workforce platform had been chasing a top-25 health system across multiple quarters. The cycle had stalled at executive review. We embedded as a deal sprint, brought IDN-side relationships into the room, retooled the value story for the system's specific workforce gap, and stayed through MSA close.</p>
-        <div class="result">
-          <div class="r"><div class="v">$12M</div><div class="l">ARR closed</div></div>
-          <div class="r"><div class="v">8 wks</div><div class="l">Sprint to signed MSA</div></div>
-        </div>
+      <div class="help-card">
+        <h3>Introductions and deal support</h3>
+        <p>The right doors at health systems and plans, and an operator in the room until the deal is done.</p>
       </div>
-      <div class="case-card">
-        <div class="meta">→ Series A · Women's health</div>
-        <h3>Opened a flagship women's health provider — $3M+ ARR.</h3>
-        <p>A Series A women's health startup needed an anchor provider relationship to validate its model with payors. We mapped the target landscape, opened the door at one of the country's largest independent women's health providers through clinical-side relationships, ran the procurement playbook alongside the founder, and closed.</p>
-        <div class="result">
-          <div class="r"><div class="v">$3M+</div><div class="l">ARR closed</div></div>
-          <div class="r"><div class="v">Anchor</div><div class="l">Reference for follow-on payor pursuits</div></div>
-        </div>
+      <div class="help-card">
+        <h3>Investing and board level advising</h3>
+        <p>Capital, a board seat or a standing seat at your leadership table.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW WE WORK (replaces comparison table + five principles) -->
+  <div class="sec dark">
+    <div class="how-band">
+      <div>
+        <div class="eyebrow">How we work</div>
+        <h2 class="sec-h2">Small on purpose.</h2>
+      </div>
+      <div>
+        <p>Adam or Mike is in every conversation. There are no associates and no hand-offs.</p>
+        <p>We work with a small number of companies at a time. Some of them, we also invest in.</p>
       </div>
     </div>
   </div>
 
   <!-- ECOSYSTEM TEASER -->
-  <div class="process">
-    <div class="head">
-      <div class="label">§ 03 — The ecosystem</div>
-      <h2>The buyers other consultancies <em>can't reach</em>. We can.</h2>
-      <p>A boutique advisory's actual product is its network. Two decades inside healthcare has built ours into 220+ active senior executives across health systems, plans, MSOs, IPAs, ACOs, and risk-bearing groups — current relationships, not a stale rolodex. When you hire Bayshore, the network comes with the playbook.</p>
-    </div>
-    <div class="eco-teaser-stats" style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 48px;">
-      <div style="background:#fff; padding: 32px;">
-        <div style="font-family:'Fraunces',serif; font-weight:700; font-size:64px; letter-spacing:-0.04em; line-height:1; color:var(--terra);">220+</div>
-        <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--stone); margin-top:12px;">Senior executives in the active network</div>
-      </div>
-      <div style="background:#fff; padding: 32px;">
-        <div style="font-family:'Fraunces',serif; font-weight:700; font-size:64px; letter-spacing:-0.04em; line-height:1; color:var(--ink);">100+</div>
-        <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--stone); margin-top:12px;">Distinct organizations represented</div>
-      </div>
-      <div style="background:#fff; padding: 32px;">
-        <div style="font-family:'Fraunces',serif; font-weight:700; font-size:64px; letter-spacing:-0.04em; line-height:1; color:var(--ink);">20+</div>
-        <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--stone); margin-top:12px;">Top-25 IDNs in the active network</div>
-      </div>
-      <div style="background:#fff; padding: 32px;">
-        <div style="font-family:'Fraunces',serif; font-weight:700; font-size:64px; letter-spacing:-0.04em; line-height:1; color:var(--ink);">50+</div>
-        <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--stone); margin-top:12px;">C-suite contacts (CEO / CMO / CIO / COO)</div>
-      </div>
-    </div>
-    <div style="display:flex; gap:16px; align-items:baseline; flex-wrap:wrap;">
-      <a class="btn solid" href="ecosystem.html">Tour the executive ecosystem →</a>
-      <span style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--stone);">Anonymized profiles · regional spread · how we use it</span>
-    </div>
+  <div class="sec">
+    <div class="eyebrow">The ecosystem</div>
+    <h2 class="sec-h2">The people who say yes at health systems and plans.</h2>
+    <p class="sec-lede">Fifteen years in healthcare built real working relationships with senior leaders at health systems, health plans, MSOs, IPAs and ACOs. When an introduction helps, we make it warm and we stay in the room.</p>
+    <a class="btn solid" href="ecosystem.html">See the ecosystem</a>
   </div>
 
-  <!-- TEAM -->
-  <div class="team-band" id="team">
-    <div class="label">§ 04 — The partners</div>
-    <h2>Two operators with forty healthtech engagements between them — <em>not consultants</em>.</h2>
-    <div class="partners">
-      <div class="partner-card">
-        <div class="avatar"><img src="team/adam.jpg" alt="Adam Teitelman" /></div>
+  <!-- PEOPLE -->
+  <div class="sec white">
+    <div class="eyebrow">Who you work with</div>
+    <h2 class="sec-h2">Founder, investor, operator.</h2>
+    <div class="people">
+      <div class="person">
+        <img src="team/adam.jpg" alt="Adam Teitelman" />
         <div>
           <h3>Adam Teitelman</h3>
-          <div class="role">Founder · Healthcare BD &amp; Revenue</div>
-          <p>Healthcare operator and investor with fifteen-plus years across value-based care, clinical care-in-the-home, and AI-enabled health tech. Senior Director, Providers &amp; Payors at myLaurel. Active GTM advisor to 20+ healthtech companies — Koda Health, GenHealth.ai, Ellipsis, Diagnostic Robotics, ShiftMed, FitOn, Heartbeat, and others.</p>
-          <div class="tags">
-            <span class="tag">VBC</span>
-            <span class="tag">IDN / Hospital</span>
-            <span class="tag">Care-in-Home</span>
-            <span class="tag">Health Plan</span>
-            <span class="tag">Post-Acute</span>
-            <span class="tag">Investor</span>
-          </div>
-          <div class="past">PRIOR · MATHEMATICA · BABYSCRIPTS · HEALEE · ROCKET DOCTOR · QUEUEDR · DELOITTE</div>
+          <div class="role">Founder · Investor · Advisor</div>
+          <p>Two time founder with two exits. Angel investor in 15+ health tech companies and an LP in 5 venture funds. Advisor to 40 health tech companies on health plan and health system deals.</p>
+          <a class="more" href="team.html#adam">Full bio</a>
         </div>
       </div>
-      <div class="partner-card">
-        <div class="avatar"><img src="team/mike.webp" alt="Mike Maseda" /></div>
+      <div class="person small">
+        <img src="team/mike.webp" alt="Mike Maseda" />
         <div>
           <h3>Mike Maseda</h3>
-          <div class="role">Founder · Sales &amp; Operations</div>
-          <p>Founder and 2x chief of staff. Head of Sales &amp; Ops at GenHealth.ai (Agentic OS for healthcare). Previously co-founder &amp; CEO of Circadios (sleep disorders), Reside Health, Woundtech, Co-Chair Embarc Collective. Builds the systems behind the motion — CRM, RevOps, forecast cadence, hiring scorecards.</p>
-          <div class="tags">
-            <span class="tag">Sales Ops</span>
-            <span class="tag">CRM / RevOps</span>
-            <span class="tag">Founder</span>
-            <span class="tag">Chief of Staff · 2×</span>
-            <span class="tag">AI / Digital Health</span>
-            <span class="tag">Patient Experience</span>
-          </div>
-          <div class="past">PRIOR · GENHEALTH.AI · RESIDE HEALTH · WOUNDTECH · CIRCADIOS · EMBARC · UNIVERSITY OF CHICAGO</div>
+          <div class="role">Partner · Operations</div>
+          <p>Two time founder. VP of Revenue &amp; Operations at GenHealth.ai.</p>
+          <a class="more" href="team.html#mike">Full bio</a>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TESTIMONIALS — hidden until real quotes are gathered.
-       Re-enable by removing the surrounding comment markers.
-  <div class="testimonials">
-    <div class="head">
-      <div class="label">§ 05 — In their words</div>
-      <h2>What founders and revenue leaders <em>say</em> after an engagement.</h2>
-    </div>
-    <div class="quotes">
-      <div class="quote-card lead">
-        <div class="q">"Placeholder quote 1"</div>
-        <div class="att">
-          <div class="av">SL</div>
-          <div class="meta"><strong>VP Revenue</strong>Series B Healthtech · 2025</div>
-        </div>
-      </div>
-      <div class="quote-card">
-        <div class="q">"Placeholder quote 2"</div>
-        <div class="att">
-          <div class="av">JM</div>
-          <div class="meta"><strong>Founder &amp; CEO</strong>Care-in-the-home · Series A</div>
-        </div>
-      </div>
-      <div class="quote-card">
-        <div class="q">"Placeholder quote 3"</div>
-        <div class="att">
-          <div class="av">RP</div>
-          <div class="meta"><strong>Co-founder</strong>Healthcare AI · Seed</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  -->
-  <!-- /TESTIMONIALS -->
-
-  <!-- PRINCIPLES -->
-  <div class="principles">
-    <div class="head">
-      <div class="label">§ 06 — How we work</div>
-      <h2>Five principles we don't compromise on. <em>Ever.</em></h2>
-    </div>
-    <div class="principles-grid">
-      <div class="principle">
-        <div class="n">— 01 —</div>
-        <h3>Operators, not consultants</h3>
-        <p>We've carried bags, hired AEs, written board decks, and lost deals. Every engagement is led personally by Adam or Mike — not delegated to associates.</p>
-      </div>
-      <div class="principle">
-        <div class="n">— 02 —</div>
-        <h3>Inside the work, not above it</h3>
-        <p>We sit in your pipeline reviews, ride along on demos, and lead live deals. The motion gets built where the motion lives — your CRM, your calls, your team.</p>
-      </div>
-      <div class="principle">
-        <div class="n">— 03 —</div>
-        <h3>Aligned on outcomes</h3>
-        <p>Pipeline coverage, cycle time, closed-won, ramp-to-quota. If we don't move them, we don't get the renewal. Misalignment is by definition our problem.</p>
-      </div>
-      <div class="principle">
-        <div class="n">— 04 —</div>
-        <h3>Healthcare-specific, always</h3>
-        <p>Healthcare buyers don't behave like SaaS buyers. We bring fifteen years of scar tissue across IDNs, plans, post-acute, and digital health — not a generic playbook.</p>
-      </div>
-      <div class="principle">
-        <div class="n">— 05 —</div>
-        <h3>Hand the bag back</h3>
-        <p>The goal is your team running the motion without us. Every engagement has a written handoff plan from week one — and we mean it when we say it's time.</p>
-      </div>
-      <div class="principle cta-cell">
-        <div class="n">→ Talk to us</div>
-        <h3>Which one matters most for you?</h3>
-        <p>30 minutes. No deck. We'll tell you which principle is the one to lean on for your situation — and whether we're the right partner for it.</p>
-        <a href="contact.html">Book a consultation →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAQ -->
-  <div class="faq" id="faq">
-    <div class="wrap">
-      <div class="head">
-        <div class="label">§ 07 — Common questions</div>
-        <h2>Things founders <em>ask</em> before an engagement.</h2>
-        <p>If yours isn't here, the consultation call is free — we'd rather answer it directly. Most calls run thirty minutes and end with a clear yes or no on fit.</p>
-      </div>
-      <div class="faq-list">
-        <details class="qa" open>
-          <summary><h3>What stage of company do you typically work with?</h3><span class="toggle">+</span></summary>
-          <div class="a-wrap"><p class="a">Most engagements are seed through Series C, with a heavy concentration at Series A and B — the stages where founder-led sales has hit a ceiling and the team needs a real motion. We'll also take on later-stage work for specific deal sprints or RevOps fixes, but rarely full rebuilds.</p></div>
-        </details>
-        <details class="qa">
-          <summary><h3>Do you take equity in lieu of cash?</h3><span class="toggle">+</span></summary>
-          <div class="a-wrap"><p class="a">For early-stage retainers, sometimes — typically a hybrid of cash and warrant coverage. We're operators with conviction, not a fund, so we'll only do this when we'd be willing to write a check ourselves.</p></div>
-        </details>
-        <details class="qa">
-          <summary><h3>How fast can we start?</h3><span class="toggle">+</span></summary>
-          <div class="a-wrap"><p class="a">Consultation engagements typically kick off within two weeks of contract. Full embedded rebuilds are usually a 3–4 week ramp. We hold one engagement slot open per quarter for time-sensitive deal sprints — ask if you're chasing a specific procurement deadline.</p></div>
-        </details>
-        <details class="qa">
-          <summary><h3>How do you price?</h3><span class="toggle">+</span></summary>
-          <div class="a-wrap"><p class="a">Project work is fixed-fee against scope. Fractional retainers are monthly with a 12-month minimum. Deal sprints are flat-fee plus a closed-won kicker. Pricing tracks roughly to the cost of one VP Sales hire — we're explicitly cheaper than the wrong full-time hire, and explicitly more expensive than a junior consultant.</p></div>
-        </details>
-        <details class="qa">
-          <summary><h3>Where are you based and do you travel?</h3><span class="toggle">+</span></summary>
-          <div class="a-wrap"><p class="a">Tampa and San Francisco. We travel for material moments — kickoffs, key pursuits, exec-sponsor meetings, board prep — and we work remotely with your team the rest of the time. Travel is included in retainer pricing.</p></div>
-        </details>
       </div>
     </div>
   </div>
 
   <!-- CTA -->
-  <div class="cta-block" id="contact">
+  <div class="cta-block">
     <img src="uploads/palm-recolored.png" alt="" class="palm-deco" />
     <div>
-      <h2>Eleven months in and your enterprise deal is still stuck at procurement?</h2>
+      <h2>Working on a health plan or health system deal?</h2>
     </div>
     <div>
-      <div class="body">
-        <p>Most healthcare sales orgs aren't broken because the team is bad. They're broken because the motion was built for the last product, the last buyer, the last fundraise.</p>
-        <p>We've seen it — and rebuilt it — forty times. The first call is thirty minutes, no deck, and ends with a clear yes or no on fit.</p>
+      <div class="body"><p>Tell us what you're working on. Adam or Mike reads every note and replies personally.</p></div>
+      <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn ghost" style="color:#fff; border-color:#fff;" href="contact.html">Start a conversation</a>
+        <a class="btn ghost" style="color:#fff; border-color:rgba(255,255,255,0.4);" href="mailto:hello@bayshore.health">hello@bayshore.health</a>
       </div>
-      <div style="margin-top:32px; display:flex; gap:12px;">
-        <a class="btn ghost" style="color:#fff; border-color:#fff;" href="contact.html">Book a consultation →</a>
-        <a class="btn ghost" style="color:#fff; border-color:rgba(255,255,255,0.4);" href="ecosystem.html">See the network</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="contact">
-    <div class="col">
-      <div class="label">→ Email</div>
-      <h3><a href="mailto:hello@bayshore.health">hello@bayshore.health</a></h3>
-      <p>For consultation calls, references, or specific deal-sprint inquiries.</p>
-    </div>
-    <div class="col">
-      <div class="label">→ Based in</div>
-      <h3>Tampa, FL</h3>
-      <p>Where the practice is anchored. We travel for kickoffs, key pursuits, and exec-sponsor meetings — wherever the deal is.</p>
-    </div>
-    <div class="col">
-      <div class="label">→ Consultation call</div>
-      <h3>30 minutes. No deck.</h3>
-      <p>The first call ends with a clear yes or no on fit. We'll send references and a sample deliverable beforehand if it helps.</p>
     </div>
   </div>
 
@@ -1042,30 +295,30 @@
             <div class="word">Bayshore</div>
             <div class="word health">Health</div>
           </div>
-          <div class="slash">/</div>
-          <img src="uploads/palm-recolored.png" alt="palm" />
+          <img src="uploads/palm-recolored.png" alt="" />
         </div>
-        <div class="tag">A boutique healthcare BD and revenue advisory. Operators, not consultants. Tampa-based, national reach. Booking Q3 2026 engagements.</div>
+        <div class="tag">How health tech founders work with Adam Teitelman and Mike Maseda on health plan and health system deals. Tampa, FL.</div>
       </div>
-      <div style="grid-column: span 3;">
+      <div>
+        <h4>Bayshore</h4>
+        <a href="team.html">About</a>
+        <a href="practice.html">How we help</a>
+        <a href="case-studies.html">Selected work</a>
+        <a href="ecosystem.html">Ecosystem</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div style="grid-column: span 2;">
         <h4>Connect</h4>
         <a href="mailto:hello@bayshore.health">hello@bayshore.health</a>
-        <a href="contact.html">Book a consultation</a>
-        <a href="ecosystem.html">Executive ecosystem</a>
+        <a href="contact.html">Start a conversation</a>
         <a href="https://www.linkedin.com/company/bayshore-health/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <div class="meta">© 2026 Bayshore Health · BAY · 025</div>
-      <div class="legal">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Confidentiality</a>
-      </div>
+      <div class="meta">© 2026 Bayshore Health</div>
     </div>
   </div>
 
 </div>
-
 </body>
 </html>
